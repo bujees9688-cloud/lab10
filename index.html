@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Shoo hayah togloom</h1>
+    <h2>toglooch 1</h2>
+    <img class="dice1" width="300" height="300">
+    <br>
+    <button onclick="darah1()">shoo hayah</button>
+    <p id="text1">hayasan: 0/3</p>
+
+    <h2> toglooch 2 </h2>
+    <img class="dice2" width="300" height="300">
+    <br>
+    <button onclick="darah2()">shoo hayah</button>
+    <p id="text2">hayasan: 0/3</p>
+    <h1 id="result"></h1>
+    <script>
+        var diceDom1=document.querySelector(".dice1");
+        var diceDom2=document.querySelector(".dice2");
+    
+        diceDom1.style.display="none";
+        diceDom2.style.display="none";
+
+        var count1=0;
+        var count2=0;
+        var sum1=0;
+        var sum2=0;
+
+        function darah1(){
+            if(count1<3){
+                var diceNumber=Math.floor(Math.random()*6)+1;
+                diceDom1.style.display="block";
+                diceDom1.src="dice-"+ diceNumber+".png";
+
+                count1=count1+1;
+                sum1=sum1+diceNumber;
+                document.getElementById("text1").innerHTML="hayasan"+count1+"/3, niit:"+sum1;
+                shalgah();
+            }
+        }
+        
+         function darah2(){
+            if(count2<3){
+                var diceNumber=Math.floor(Math.random()*6)+1;
+                diceDom2.style.display="block";
+                diceDom2.src="dice-"+ diceNumber+".png";
+
+                count2=count2+1;
+                sum2=sum2+diceNumber;
+                document.getElementById("text2").innerHTML="hayasan"+count2+"/3, niit:"+sum2;
+                shalgah();
+            }
+        }
+
+        function shalgah(){
+            if(count1==3 && count2==3)
+        {
+            if(sum1>sum2) {
+                document.getElementById("result").innerHTML="toglooch 1 hojloo!";
+            }else if(sum1<sum2) {
+                document.getElementById("result").innerHTML="toglooch 2 hojloo!";
+        }else{
+            document.getElementById("result").innerHTML="Nichiya!";
+        }
+        }
+    }
+    </script>
+</body>
+</html>
